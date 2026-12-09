@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analisis Kompleksitas Algoritma - Perpangkatan Cepat</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Library Chart.js untuk visualisasi grafik running time -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>Simulasi Pertumbuhan Penjualan E-Commerce</h1>
+      <p>Analisis Perbandingan Kompleksitas Waktu: <strong>Perpangkatan Cepat $O(\log n)$ vs Naif $O(n)$ (Iteratif &amp; Rekursif)</strong></p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Bagian 1: Konfigurasi Studi Kasus & Parameter Input -->
+    <section class="card">
+      <h2>1. Konfigurasi Studi Kasus &amp; Ukuran Masukan (n)</h2>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="categorySelect">Kategori Produk (Amazon 2023 Dataset):</label>
+          <select id="categorySelect"></select>
+          <div id="categoryDetails" class="info-box"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Pilih Pendekatan Algoritma yang Diuji:</label>
+          <div class="checkbox-group">
+            <label><input type="checkbox" id="chkFastIter" checked /> Fast Exponentiation — Iteratif $O(\log n)$</label>
+            <label><input type="checkbox" id="chkFastRec" checked /> Fast Exponentiation — Rekursif $O(\log n)$</label>
+            <label><input type="checkbox" id="chkNaiveIter" checked /> Naive Exponentiation — Iteratif $O(n)$</label>
+            <label><input type="checkbox" id="chkNaiveRec" /> Naive Exponentiation — Rekursif $O(n)$ *(Maks n &le; 8000)*</label>
+          </div>
+
+          <label for="inputSizes" class="mt-1">Daftar Ukuran Input / Periode (n) — Pisahkan dengan koma:</label>
+          <input type="text" id="inputSizes" value="1, 10, 50, 100, 500, 1000, 2500, 5000" />
+          
+          <div class="preset-buttons">
+            <button type="button" class="btn-secondary" onclick="setPreset('standard')">Preset Standar (1 - 5.000)</button>
+            <button type="button" class="btn-secondary" onclick="setPreset('extreme')">Preset Ekstrem O(log n) (10 - 1.000.000)</button>
+            <button type="button" class="btn-secondary" onclick="setPreset('bestworst')">Best vs Worst Case (2^k vs 2^k - 1)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" id="runBenchmarkBtn" class="btn-primary">Jalankan Analisis &amp; Bandingkan Running Time</button>
+      </div>
+    </section>
+
+    <!-- Bagian 2: Visualisasi Grafik Running Time -->
+    <section class="card">
+      <h2>2. Grafik Perbandingan Running Time (ms)</h2>
+      <p class="subtitle">Kurva perbandingan waktu eksekusi aktual berdasarkan pertambahan ukuran masukan ($n$).</p>
+      <div class="chart-container">
+        <canvas id="runtimeChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Bagian 3: Tabel Hasil Perbandingan & Proyeksi Penjualan -->
+    <section class="card">
+      <h2>3. Tabel Hasil Perbandingan Running Time &amp; Proyeksi</h2>
+      <div class="table-responsive">
+        <table id="resultTable">
+          <thead>
+            <tr>
+              <th>Ukuran Input (n)</th>
+              <th>Proyeksi Penjualan ($P_n$)</th>
+              <th>Fast Iteratif (ms)</th>
+              <th>Fast Rekursif (ms)</th>
+              <th>Naive Iteratif (ms)</th>
+              <th>Naive Rekursif (ms)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="6" class="text-center">Klik tombol "Jalankan Analisis" untuk melihat hasil pengujian.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Tugas Besar Analisis Kompleksitas Algoritma (CII2C2) — S1 Informatika Telkom University</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
