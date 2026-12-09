@@ -12,14 +12,14 @@
   <header class="header">
     <div class="container">
       <h1>Simulasi Pertumbuhan Penjualan E-Commerce</h1>
-      <p>Analisis Perbandingan Kompleksitas Waktu: <strong>Perpangkatan Cepat $O(\log n)$ vs Naif $O(n)$ (Iteratif &amp; Rekursif)</strong></p>
+      <p>Analisis Perbandingan Kompleksitas Waktu: <strong>Perpangkatan Cepat <i>O</i>(log <i>n</i>) vs Naif <i>O</i>(<i>n</i>) (Iteratif &amp; Rekursif)</strong></p>
     </div>
   </header>
 
   <main class="container">
     <!-- Bagian 1: Konfigurasi Studi Kasus & Parameter Input -->
     <section class="card">
-      <h2>1. Konfigurasi Studi Kasus &amp; Ukuran Masukan (n)</h2>
+      <h2>1. Konfigurasi Studi Kasus &amp; Ukuran Masukan (<i>n</i>)</h2>
       <div class="grid-2">
         <div class="form-group">
           <label for="categorySelect">Kategori Produk (Amazon 2023 Dataset):</label>
@@ -30,19 +30,19 @@
         <div class="form-group">
           <label>Pilih Pendekatan Algoritma yang Diuji:</label>
           <div class="checkbox-group">
-            <label><input type="checkbox" id="chkFastIter" checked /> Fast Exponentiation — Iteratif $O(\log n)$</label>
-            <label><input type="checkbox" id="chkFastRec" checked /> Fast Exponentiation — Rekursif $O(\log n)$</label>
-            <label><input type="checkbox" id="chkNaiveIter" checked /> Naive Exponentiation — Iteratif $O(n)$</label>
-            <label><input type="checkbox" id="chkNaiveRec" /> Naive Exponentiation — Rekursif $O(n)$ *(Maks n &le; 8000)*</label>
+            <label><input type="checkbox" id="chkFastIter" checked /> Fast Exponentiation — Iteratif <i>O</i>(log <i>n</i>)</label>
+            <label><input type="checkbox" id="chkFastRec" checked /> Fast Exponentiation — Rekursif <i>O</i>(log <i>n</i>)</label>
+            <label><input type="checkbox" id="chkNaiveIter" checked /> Naive Exponentiation — Iteratif <i>O</i>(<i>n</i>)</label>
+            <label><input type="checkbox" id="chkNaiveRec" /> Naive Exponentiation — Rekursif <i>O</i>(<i>n</i>) <em>(Maks n &le; 8000)</em></label>
           </div>
 
-          <label for="inputSizes" class="mt-1">Daftar Ukuran Input / Periode (n) — Pisahkan dengan koma:</label>
+          <label for="inputSizes" class="mt-1">Daftar Ukuran Input / Periode (<i>n</i>) — Pisahkan dengan koma:</label>
           <input type="text" id="inputSizes" value="1, 10, 50, 100, 500, 1000, 2500, 5000" />
           
           <div class="preset-buttons">
             <button type="button" class="btn-secondary" onclick="setPreset('standard')">Preset Standar (1 - 5.000)</button>
-            <button type="button" class="btn-secondary" onclick="setPreset('extreme')">Preset Ekstrem O(log n) (10 - 1.000.000)</button>
-            <button type="button" class="btn-secondary" onclick="setPreset('bestworst')">Best vs Worst Case (2^k vs 2^k - 1)</button>
+            <button type="button" class="btn-secondary" onclick="setPreset('extreme')">Preset Ekstrem <i>O</i>(log <i>n</i>) (10 - 1.000.000)</button>
+            <button type="button" class="btn-secondary" onclick="setPreset('bestworst')">Best vs Worst Case (2<sup><i>k</i></sup> vs 2<sup><i>k</i></sup> - 1)</button>
           </div>
         </div>
       </div>
@@ -55,7 +55,7 @@
     <!-- Bagian 2: Visualisasi Grafik Running Time -->
     <section class="card">
       <h2>2. Grafik Perbandingan Running Time (ms)</h2>
-      <p class="subtitle">Kurva perbandingan waktu eksekusi aktual berdasarkan pertambahan ukuran masukan ($n$).</p>
+      <p class="subtitle">Kurva perbandingan waktu eksekusi aktual berdasarkan pertambahan ukuran masukan (<i>n</i>).</p>
       <div class="chart-container">
         <canvas id="runtimeChart"></canvas>
       </div>
@@ -68,8 +68,8 @@
         <table id="resultTable">
           <thead>
             <tr>
-              <th>Ukuran Input (n)</th>
-              <th>Proyeksi Penjualan ($P_n$)</th>
+              <th>Ukuran Input (<i>n</i>)</th>
+              <th>Proyeksi Penjualan (<i>P</i><sub><i>n</i></sub>)</th>
               <th>Fast Iteratif (ms)</th>
               <th>Fast Rekursif (ms)</th>
               <th>Naive Iteratif (ms)</th>
